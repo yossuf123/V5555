@@ -16,6 +16,9 @@ jobs:
       - name: Unzip Project
         run: find . -maxdepth 1 -name "*.zip" -exec unzip -o {} \;
 
+      - name: Fix Regex Escape
+        run: python3 -c 'p="app/src/main/java/com/snapv5/downloader/MainActivity.kt"; s=open(p).read(); open(p,"w").write(s.replace(chr(92)+"S+", chr(92)*2+"S+"))'
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
